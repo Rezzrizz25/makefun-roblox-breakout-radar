@@ -25,7 +25,7 @@ A logistic score fitted on the 12 public practice snapshots, combining:
 - **Week type** — platform-wide drift and the median per-game growth ratio
   reveal whether the week is quiet, normal, viral, or dead. In a dead week
   the program outputs an empty list instead of guessing; the pick count
-  follows the week too (3 / 6 / 10), because extra picks past the breakout
+  follows the week too (2 / 6 / 10), because extra picks past the breakout
   count dilute the nDCG-style score.
 
 Local dev-grade result: **12 of 13 public examples pass at the 0.4 bar**

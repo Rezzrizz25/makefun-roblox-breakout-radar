@@ -19,7 +19,7 @@
 // features (platform drift, median per-game growth ratio) shift every
 // game's score: in a dead week nothing breaks out, so the program outputs
 // an empty list instead of guessing. The number of picks also follows the
-// week: ~3 in a quiet week, ~6 in a normal week, 10 in a viral week —
+// week: ~2 in a quiet week, ~6 in a normal week, 10 in a viral week —
 // extra picks past the breakout count dilute the nDCG-style score, so
 // fewer, surer picks beat a full list of ten.
 //
@@ -251,9 +251,12 @@ function isDeadWeek(wf: WeekFeats): boolean {
   return wf.medRatio < 0.9 || (wf.medRatio < 0.93 && wf.drift_all < 0.08);
 }
 
-/** How many picks this week merits: quiet ~3, normal ~6, viral 10. */
+/** How many picks this week merits: quiet ~2, normal ~6, viral 10.
+ *  With only 2-4 breakouts in a quiet week, a third pick dilutes the
+ *  nDCG-style score more than it can add (LOSO on the practice snapshots:
+ *  quiet K=2 beats K=3, mean 0.671 vs 0.647). */
 function pickCount(wf: WeekFeats): number {
-  if (wf.medRatio < 1.0) return 3;
+  if (wf.medRatio < 1.0) return 2;
   if (wf.medRatio < 1.15) return 6;
   return 10;
 }
